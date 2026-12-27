@@ -2,6 +2,8 @@
 
 Floria adalah dashboard interaktif berbahasa Indonesia untuk membandingkan skor kebahagiaan antarnegara dan antarwilayah. Pengguna dapat menelusuri perubahan skor selama 12 tahun, melihat cakupan data, dan mengunduh grafik untuk presentasi.
 
+![Floria pada desktop 1440 piksel](screenshots/desktop.png)
+
 ## Menjalankan aplikasi
 
 Jalankan perintah berikut dari folder yang berisi `index.html` dengan Python 3.
