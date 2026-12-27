@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Jelajahi skor kebahagiaan dunia berdasarkan negara, wilayah, dan tahun dalam World Happiness Report."
+    />
+    <title>Floria · Global Happiness Dashboard</title>
+    <link rel="icon" href="assets/icons/logo.svg" />
+    <link
+      rel="preload"
+      as="font"
+      href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="vendor/chart.umd.js"></script>
+    <script defer src="vendor/lucide.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#dashboard">Langsung ke dashboard</a>
+    <div class="mobilebar">
+      <a class="brand" href="#dashboard"><img alt="" src="assets/icons/logo.svg" />Floria</a>
+      <button
+        class="icon"
+        id="menu"
+        aria-controls="sidebar"
+        aria-expanded="false"
+        aria-label="Buka menu"
+      >
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+    <div id="veil"></div>
+    <aside id="sidebar" aria-label="Menu utama">
+      <div class="sidebar-top">
+        <a class="brand" href="#dashboard" aria-label="Floria"
+          ><img alt="" src="assets/icons/logo.svg" /><span>Floria</span></a
+        >
+        <button
+          class="icon"
+          id="collapse"
+          aria-label="Ciutkan menu"
+          aria-expanded="true"
+          title="Ciutkan menu"
+        >
+          <i data-lucide="panel-left-close"></i>
+        </button>
+        <button class="icon" id="close" aria-label="Tutup menu"><i data-lucide="x"></i></button>
+      </div>
+      <nav>
+        <span class="menu-label">Menu Utama</span>
+        <a href="#dashboard" aria-current="location" aria-label="Dashboard" title="Dashboard"
+          ><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a
+        >
+        <a href="#analisis" aria-label="Analisis Data" title="Analisis Data"
+          ><i data-lucide="chart-no-axes-combined"></i><span>Analisis Data</span></a
+        >
+        <a href="#negara" aria-label="Data Negara" title="Data Negara"
+          ><i data-lucide="table-2"></i><span>Data Negara</span></a
+        >
+        <a href="#tentang" aria-label="Tentang Dataset" title="Tentang Dataset"
+          ><i data-lucide="info"></i><span>Tentang Dataset</span></a
+        >
+      </nav>
+      <img class="garden" alt="" src="assets/illustrations/garden.svg" />
+    </aside>
+    <main>
+      <section id="dashboard" aria-labelledby="title">
+        <header>
+          <div>
+            <h1 id="title">
+              Global Happiness Dashboard<svg aria-hidden="true" viewBox="0 0 34 34">
+                <path
+                  d="M12 6Q13 17 23 19Q13 20 12 32Q10 21 1 19Q10 17 12 6M26 0Q27 8 33 9Q27 10 26 17Q25 10 19 9Q25 8 26 0"
+                />
+              </svg>
+            </h1>
+            <p>Jelajahi tingkat kebahagiaan dunia dari tahun ke tahun.</p>
+          </div>
+          <div class="filters">
+            <label
+              ><i data-lucide="calendar-days"></i
+              ><select id="year" aria-label="Tahun"></select
+              ><i data-lucide="chevron-down"></i
+            ></label>
+            <label
+              ><i data-lucide="globe-2"></i
+              ><select id="region" aria-label="Wilayah">
+                <option value="">Semua Wilayah</option></select
+              ><i data-lucide="chevron-down"></i
+            ></label>
+            <a
+              class="btn primary"
+              href="data/happiness.json"
+              download="floria-happiness.json"
+              title="Unduh seluruh data dalam format JSON"
+              ><i data-lucide="download"></i>Unduh Dataset</a
+            >
+          </div>
+        </header>
+        <p id="notice" role="status">Memuat data kebahagiaan…</p>
+        <div id="summary" aria-live="polite"></div>
+      </section>
+      <section id="analisis" class="plots" aria-label="Analisis Data">
+        <article class="panel" id="top-card">
+          <h2>10 Negara Paling Bahagia</h2>
+          <p id="top-caption"></p>
+          <div class="plot">
+            <canvas id="top" role="img" aria-label="Skor negara paling bahagia"></canvas>
+          </div>
+        </article>
+        <article class="panel" id="trend-card">
+          <h2>Tren Skor Kebahagiaan Dunia</h2>
+          <p id="trend-caption"></p>
+          <div class="plot">
+            <canvas id="trend" role="img" aria-label="Tren rata-rata skor per tahun"></canvas>
+          </div>
+        </article>
+        <article class="panel" id="pie-card">
+          <h2>Distribusi Negara Berdasarkan Wilayah</h2>
+          <p id="pie-caption"></p>
+          <div class="piebox">
+            <div class="plot">
+              <canvas id="pie" role="img" aria-label="Diagram lingkaran proporsi negara"></canvas>
+            </div>
+            <ul id="legend" aria-label="Pilih wilayah untuk memfilter data"></ul>
+          </div>
+        </article>
+        <article class="panel" id="areas-card">
+          <h2>Perbandingan Skor Kebahagiaan Antarwilayah</h2>
+          <p id="areas-caption"></p>
+          <div class="plot">
+            <canvas id="areas" role="img" aria-label="Rata-rata skor per wilayah"></canvas>
+          </div>
+        </article>
+      </section>
+      <section id="insight" class="panel">
+        <h2><i data-lucide="lightbulb"></i>Insight Data</h2>
+        <div id="findings" aria-live="polite"></div>
+      </section>
+      <section id="negara" class="panel">
+        <div class="table-head">
+          <div>
+            <h2>Detail Data Negara</h2>
+            <p id="table-caption"></p>
+          </div>
+          <div class="actions">
+            <label
+              ><i data-lucide="search"></i
+              ><input id="search" type="search" placeholder="Cari negara…" aria-label="Cari negara"
+            /></label>
+            <button id="csv" class="btn"><i data-lucide="file-down"></i>Ekspor CSV</button>
+          </div>
+        </div>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Tabel negara, geser untuk melihat semua kolom"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th><button data-key="rank">Peringkat</button></th>
+                <th><button data-key="country">Negara</button></th>
+                <th><button data-key="region">Wilayah</button></th>
+                <th><button data-key="score">Skor Kebahagiaan</button></th>
+                <th><button data-key="year">Tahun</button></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="empty" hidden>
+          <strong>Negara tidak ditemukan</strong>
+          <p>Coba nama lain atau ubah filter wilayah.</p>
+          <button class="btn" id="clear">Hapus pencarian</button>
+        </div>
+        <div class="pager">
+          <span id="total" role="status"></span>
+          <div id="pages"></div>
+        </div>
+      </section>
+      <section id="tentang" class="panel">
+        <h2>Tentang Dataset</h2>
+        <p>
+          <a class="report">World Happiness Report 2026 <i data-lucide="external-link"></i></a> ·
+          Wellbeing Research Centre, University of Oxford · Gallup World Poll
+        </p>
+        <div class="about">
+          <div>
+            <h3>Cakupan data</h3>
+            <p id="scope"></p>
+            <a href="https://files.worldhappiness.report/WHR26_Data_Figure_2.1.xlsx"
+              >Unduh berkas asli (XLSX) <i data-lucide="download"></i
+            ></a>
+          </div>
+          <div>
+            <h3>Makna skor</h3>
+            <p>
+              Responden menilai kehidupan mereka dari 0 (terburuk) hingga 10 (terbaik). Tahun menunjukkan
+              akhir periode rata-rata tiga tahun. Misalnya, 2025 mewakili 2023–2025.
+            </p>
+          </div>
+          <div>
+            <h3>Pengolahan data</h3>
+            <p>
+              Nama negara diseragamkan dan dikelompokkan ke enam wilayah. Peringkat mengikuti urutan skor
+              dalam filter aktif. Setiap negara memiliki bobot sama. Panah pada kartu membandingkan nilai
+              yang sama dengan tahun sebelumnya.
+            </p>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <span>Floria © 2026 · Dashboard Visualisasi Data</span
+        ><a class="report">World Happiness Report <i data-lucide="external-link"></i></a>
+      </footer>
+    </main>
+  </body>
+</html>

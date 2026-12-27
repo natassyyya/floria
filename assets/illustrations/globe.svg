@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none"><g transform="translate(60 62) rotate(10)">
+<circle cx="0" cy="0" r="45" fill="#76c6e8"/>
+<clipPath id="ball"><circle cx="0" cy="0" r="45" fill="white"/></clipPath>
+<g clip-path="url(#ball)" fill="#a7df95">
+<path d="M-46-15Q-24-12-27-23C-28-32-16-18-13-26S1-28-2-40L-6-47H-45Z M-48-7Q-37-14-30-5C-26 3-35 7-25 11S-11 20-18 26Q-25 33-21 44L-49 30Z M12-43Q4-29 17-29C32-29 17-17 26-12S32 0 47 1L51-38Z M51 16Q33 7 27 13C24 18 10 15 10 25S21 33 13 46L42 42Z"/>
+<path d="M-34 13A45 45 0 0 0 41 2Q39 48-10 50L-40 32Z" fill="#326d98" opacity=".1"/>
+</g><g transform="translate(0 0) scale(1.25)">
+<g fill="#30333a"><ellipse cx="-10" cy="-3" rx="2.15" ry="3.4"/><ellipse cx="10" cy="-3" rx="2.15" ry="3.4"/></g>
+<g fill="#f98690" opacity=".88"><ellipse cx="-15" cy="3" rx="4.2" ry="2.3"/><ellipse cx="15" cy="3" rx="4.2" ry="2.3"/></g>
+<path d="M-5 3Q0 11 5 3" stroke="#30333a" stroke-width="2.3" stroke-linecap="round"/></g></g><path transform="translate(13 31) scale(0.9)" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#f6ba42"/><path transform="translate(104 99) scale(0.75)" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#f6ba42"/><path transform="translate(96 14) scale(0.6)" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#fff"/></svg>
