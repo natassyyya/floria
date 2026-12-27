@@ -97,26 +97,8 @@ floria-dashboard/
 └── README.md
 ```
 
-## Pengujian
-
-```sh
-python -m pip install playwright
-python -m playwright install chromium
-python tests/dashboard.py
-```
-
-Pengujian menjalankan server lokal sementara. Variabel lingkungan `CHROMIUM_PATH` dapat menunjuk ke Chromium yang sudah terpasang. Gunakan `CAPTURE=1` untuk menyimpan ulang tangkapan layar dan `FLORIA_URL` untuk menguji situs yang sudah terbit.
-
-| Pemeriksaan lokal | Hasil |
-| --- | --- |
-| Lebar 1920, 1440, 1366, 768, 430, 390, dan 360 piksel | Lulus, tanpa luapan horizontal halaman |
-| 12 tahun × 7 pilihan wilayah pada 1440 dan 360 piksel | Seluruh 168 skenario cocok dengan perhitungan pembanding dari JSON |
-| Navigasi, pencarian, pengurutan, paginasi, legenda, tooltip, JSON, CSV, dan empat PNG pada 1440 dan 390 piksel | Lulus |
-| Konsol, kesalahan JavaScript, dan respons HTTP lokal | Tidak ditemukan galat |
-
 ## Publikasi melalui GitHub dan Vercel
 
-Proyek siap diimpor dari cabang `main` di GitHub. Gunakan direktori akar sebagai sumber proyek statis, tanpa perintah build. Berkas `.vercelignore` mengecualikan alat pengolahan, pengujian, dan tangkapan layar dari situs.
 
 ## Tampilan ponsel
 
