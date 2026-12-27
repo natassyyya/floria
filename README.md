@@ -6,13 +6,7 @@ Floria adalah dashboard interaktif berbahasa Indonesia untuk membandingkan skor 
 
 ## Menjalankan aplikasi
 
-Jalankan perintah berikut dari folder yang berisi `index.html` dengan Python 3.
-
-```sh
-python -m http.server 8000
-```
-
-Buka [http://localhost:8000](http://localhost:8000). Di Windows, perintah `py -m http.server 8000` juga dapat digunakan. Server lokal diperlukan untuk membaca modul JavaScript dan JSON. Aplikasi tidak memerlukan proses build, kunci API, atau akses ke CDN.
+Buka Link : https://floria-tawny.vercel.app/
 
 ## Data dan metode
 
